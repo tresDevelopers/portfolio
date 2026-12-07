@@ -75,7 +75,38 @@ blockquote{margin:0;font:500 clamp(1.4rem,3vw,2rem)/1.35 "Schibsted Grotesk",san
 cite{display:block;margin-top:1rem;font:400 1rem "Public Sans",sans-serif;color:var(--muted)}
 .cta{background:var(--ink);color:var(--bg);padding:3.5rem 2rem;text-align:center}
 .cta h2{color:var(--bg)}.cta p{max-width:32rem;margin:1rem auto 1.8rem;opacity:.8}
-.cta .btn{background:var(--bg);color:var(--ink)}
+.cta .btn{background:var(--bg);color:var(--ink);border:0;cursor:pointer;font:500 1rem "Public Sans",sans-serif}
+.cta .btn:hover{opacity:.9}.cta .btn:focus-visible{outline:2px solid var(--bg);outline-offset:3px}
+.cta .btn:disabled{opacity:.6;cursor:wait}
+.contact-form{max-width:40rem;margin:0 auto;text-align:left;display:grid;gap:1rem}
+.contact-form[hidden],.btn[hidden]{display:none}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:grid;gap:.4rem;font-size:.95rem}
+.field em{font-style:normal;opacity:.7}
+.field input,.field textarea{width:100%;font:400 1rem "Public Sans",sans-serif;color:var(--ink);background:var(--bg);border:2px solid transparent;padding:.75rem .85rem;border-radius:0}
+.field textarea{resize:vertical;min-height:8rem}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--amber)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--coral)}
+.field-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;opacity:.9}
+.consent input{width:1.1rem;height:1.1rem;margin-top:.15rem;accent-color:var(--amber);flex:none}
+.contact-form .btn{justify-self:start;border:0;cursor:pointer;font:500 1rem "Public Sans",sans-serif}
+.contact-status{min-height:1.5em;margin:0;font-size:.95rem}
+.contact-status.is-error{color:#f2b8a8}
+.contact-status.is-success{color:#a8e0c8}
+.contact-alt{margin:0;font-size:.9rem;opacity:.75}
+.contact-alt a{color:inherit}
+.cta .contact-form p{max-width:none;margin:0}
+.improvements{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem 2rem;align-items:start}
+.imp{border-top:2px solid var(--teal)}
+.imp:nth-child(3n+2){border-color:var(--amber)}.imp:nth-child(3n){border-color:var(--coral)}
+.imp summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 0 .4rem;font:700 1.15rem/1.3 "Schibsted Grotesk",sans-serif;color:var(--ink)}
+.imp summary::-webkit-details-marker{display:none}
+.imp summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--muted);flex:none}
+.imp[open] summary::after{content:"−"}
+.imp summary:hover::after{color:var(--ink)}
+.imp summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.imp p{margin:0 0 .4rem;color:var(--muted)}
 footer{padding:2.5rem 0;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
 .note{background:var(--surface);border:1px dashed var(--line);padding:.7rem 1rem;font-size:.9rem;color:var(--muted);margin-bottom:1rem}
 .proj.feature{grid-template-columns:1fr;gap:2rem}
@@ -120,11 +151,14 @@ dialog.lb::backdrop{background:rgba(0,0,0,.82)}
 nav div a{margin-left:.9rem}
 .btn.line{margin:.6rem 0 0}
 }
+
+@media (max-width:820px){.improvements{grid-template-columns:1fr 1fr}nav div{display:flex;flex-wrap:wrap;gap:.35rem 1rem}nav div a{margin-left:0}}
+@media (max-width:640px){#mejoras .improvements{grid-template-columns:1fr;gap:1.75rem}.field-row{grid-template-columns:1fr}.contact-form .btn{justify-self:stretch;text-align:center}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a class="brand" href="#top">tresdevs</a><div><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#equipo">Equipo</a><a href="#contacto">Contacto</a></div></nav>
+<nav><a class="brand" href="#top">tresdevs</a><div><a href="#servicios">Servicios</a><a href="#mejoras">Mejoras</a><a href="#proyectos">Proyectos</a><a href="#equipo">Equipo</a><a href="#contacto">Contacto</a></div></nav>
 
 <header class="hero" id="top">
 <div>
@@ -146,6 +180,20 @@ nav div a{margin-left:.9rem}
 <div class="svc"><h3>Webs a medida</h3><p>Sitios corporativos rápidos, claros y fáciles de mantener, pensados para que te encuentren y te contacten.</p></div>
 <div class="svc"><h3>Tiendas online</h3><p>Catálogo, pagos, envíos y stock configurados para vender sin complicaciones desde el primer día.</p></div>
 <div class="svc"><h3>Automatizaciones y paneles</h3><p>Herramientas a medida y bases de datos para automatizar tareas, gestionar clientes o reservas y ahorrar horas de trabajo.</p></div>
+</div>
+</section>
+
+<section id="mejoras">
+<div class="head"><h2>¿Ya tienes web?</h2><p>No hace falta empezar de cero. Analizamos la web que ya tienes, detectamos qué le falta y añadimos solo lo que necesita tu negocio. Pulsa en cada opción para ver en qué consiste.</p></div>
+<div class="improvements">
+<details class="imp"><summary>Pagos online</summary><p>Añadimos a tu web el pago con tarjeta y con Google Pay, de forma segura y sin tener que rehacerla.</p></details>
+<details class="imp"><summary>Respuestas automáticas a clientes</summary><p>Confirmaciones, avisos y respuestas por email que se envían solas cuando alguien compra, reserva o te escribe.</p></details>
+<details class="imp"><summary>Análisis QA y pruebas</summary><p>Revisamos tu web a fondo en móvil y en distintos navegadores: formularios, enlaces, pagos y errores, antes de que los encuentren tus clientes.</p></details>
+<details class="imp"><summary>Velocidad y rendimiento</summary><p>Optimizamos imágenes, código y carga para que la web vaya rápida y no pierdas visitas por esperar.</p></details>
+<details class="imp"><summary>Accesibilidad</summary><p>Adaptamos tu web para que todas las personas puedan usarla, también con lector de pantalla o solo con teclado.</p></details>
+<details class="imp"><summary>Reservas, citas y formularios</summary><p>Añadimos sistemas de reservas, citas o pedidos online que llegan ordenados a tu email o a tu panel.</p></details>
+<details class="imp"><summary>Integraciones con tus herramientas</summary><p>Conectamos la web con tu calendario, tu CRM, tu facturación o tus hojas de cálculo para no copiar datos a mano.</p></details>
+<details class="imp"><summary>Seguridad y mantenimiento</summary><p>HTTPS, copias de seguridad, actualizaciones y corrección de errores para que la web siga funcionando sin sustos.</p></details>
 </div>
 </section>
 
@@ -215,7 +263,22 @@ nav div a{margin-left:.9rem}
 
 
 <section id="contacto" style="border-top:0">
-<div class="cta"><h2>Cuéntanos tu proyecto</h2><p>Te respondemos en menos de 48 horas con una primera valoración, sin compromiso.</p><a class="btn" href="mailto:hola@tresdevs.com">hola@tresdevs.com</a></div>
+<div class="cta"><h2>Cuéntanos tu proyecto</h2><p>Te respondemos en menos de 48 horas con una primera valoración, sin compromiso.</p><button class="btn" type="button" id="contactOpen" aria-controls="contactForm" aria-expanded="false">Cuéntanos tu proyecto</button><form class="contact-form" id="contactForm" hidden action="https://api.web3forms.com/submit" method="post" novalidate>
+<input type="hidden" name="access_key" value="4d95d336-59b2-480c-b120-3708fdd00bb9">
+<input type="hidden" name="subject" value="Nuevo contacto desde tresdevs.com">
+<input type="hidden" name="from_name" value="Web tresdevs">
+<div class="field-row">
+<label class="field"><span>Nombre</span><input type="text" name="name" autocomplete="name" required maxlength="100"></label>
+<label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required maxlength="150"></label>
+</div>
+<label class="field"><span>Negocio o proyecto <em>(opcional)</em></span><input type="text" name="negocio" autocomplete="organization" maxlength="150"></label>
+<label class="field"><span>¿Qué necesitas?</span><textarea name="message" rows="5" required maxlength="3000" placeholder="Cuéntanos qué web necesitas, para cuándo y cualquier detalle importante."></textarea></label>
+<label class="field-trap" aria-hidden="true">No rellenar<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+<label class="consent"><input type="checkbox" name="acepta_privacidad" value="sí" required><span>Acepto que tresdevs use mis datos solo para responder a esta consulta.</span></label>
+<button class="btn" type="submit">Enviar mensaje</button>
+<p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+<p class="contact-alt">También puedes escribirnos a <a href="mailto:hola@tresdevs.com">hola@tresdevs.com</a></p>
+</form></div>
 </section>
 <footer><span>© 2026 tresdevs</span><span>Desarrollo web a medida · España</span></footer>
 </div>
@@ -244,6 +307,76 @@ z.addEventListener('click',function(){go(idx()+1)});
 var tick=0;t.addEventListener('scroll',function(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;upd()})});
 window.addEventListener('resize',upd);upd();
 });
+})();
+</script>
+<script>
+(function(){
+var contactOpen=document.getElementById('contactOpen');
+var contactForm=document.getElementById('contactForm');
+var contactStatus=document.getElementById('contactStatus');
+if(!contactOpen||!contactForm||!contactStatus){return;}
+var reducedMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function openContact(){
+contactOpen.setAttribute('aria-expanded','true');
+contactOpen.hidden=true;
+contactForm.hidden=false;
+contactForm.scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'start'});
+contactForm.querySelector('input[name="name"]').focus({preventScroll:true});
+}
+contactOpen.addEventListener('click',openContact);
+var submitButton=contactForm.querySelector('button[type="submit"]');
+var requiredFields=Array.prototype.slice.call(contactForm.querySelectorAll('[required]'));
+var messages={
+invalid:'Revisa los campos marcados: nombre, un email válido, tu mensaje y la casilla de aceptación.',
+sending:'Enviando…',
+success:'¡Gracias! Hemos recibido tu mensaje y te responderemos en menos de 48 horas.',
+error:'No hemos podido enviar el mensaje. Inténtalo de nuevo o escríbenos a hola@tresdevs.com.'
+};
+function showStatus(text,state){
+contactStatus.textContent=text;
+contactStatus.classList.toggle('is-error',state==='error');
+contactStatus.classList.toggle('is-success',state==='success');
+}
+function isFieldValid(field){
+var valid=field.type==='checkbox'?field.checked:field.checkValidity()&&field.value.trim()!=='';
+field.setAttribute('aria-invalid',valid?'false':'true');
+return valid;
+}
+function isFormValid(){
+return requiredFields.map(isFieldValid).every(Boolean);
+}
+function setSending(sending){
+submitButton.disabled=sending;
+submitButton.textContent=sending?'Enviando…':'Enviar mensaje';
+}
+function handleResponse(response){
+return response.json().then(function(result){
+if(!response.ok||!result.success){throw new Error(result.message||messages.error);}
+contactForm.reset();
+requiredFields.forEach(function(field){field.removeAttribute('aria-invalid');});
+showStatus(messages.success,'success');
+});
+}
+function handleSubmit(event){
+event.preventDefault();
+if(!isFormValid()){
+showStatus(messages.invalid,'error');
+var firstInvalid=contactForm.querySelector('[aria-invalid="true"]');
+if(firstInvalid){firstInvalid.focus();}
+return;
+}
+setSending(true);
+showStatus(messages.sending);
+fetch(contactForm.action,{method:'POST',body:new FormData(contactForm),headers:{'Accept':'application/json'}})
+.then(handleResponse)
+.catch(function(){showStatus(messages.error,'error');})
+.then(function(){setSending(false);});
+}
+requiredFields.forEach(function(field){
+field.addEventListener('input',function(){if(field.getAttribute('aria-invalid')==='true'){isFieldValid(field);}});
+field.addEventListener('change',function(){if(field.getAttribute('aria-invalid')==='true'){isFieldValid(field);}});
+});
+contactForm.addEventListener('submit',handleSubmit);
 })();
 </script>
 </body>
